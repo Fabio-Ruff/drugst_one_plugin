@@ -71,6 +71,7 @@ import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 import { LoggerComponent } from './components/logger/logger.component';
 import { ScientificPipe } from './components/analysis-panel/scientific-pipe/scientific.pipe';
 import { PruningDistributionDialogComponent } from './components/pruning-distribution-dialog/pruning-distribution-dialog.component';
+import { CompareDialogsComponent } from './dialogs/compare-dialogs/compare-dialogs.component';
 
 
 
@@ -125,6 +126,7 @@ import { PruningDistributionDialogComponent } from './components/pruning-distrib
     LoggerComponent,
     ScientificPipe,
     PruningDistributionDialogComponent,
+    CompareDialogsComponent,
   ],
   imports: [
     BrowserModule,

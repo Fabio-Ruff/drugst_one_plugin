@@ -1,0 +1,24 @@
+<p>Hello World, its Marina del Rey!</p>
+<p>Count: {{ count }}</p>
+
+<button (click)="increment()">
+  Increment
+</button>
+<div class="modal" [class.is-active]="show"> 
+    <!-- hidden unless show is true (default is not check .ts) -->
+  <div class="modal-background"></div>
+  <!-- dark overlay behind box -->
+  <div class="modal-card">
+    <!-- box itself consisting of header + body + footer -->
+    <header class="modal-card-head">
+      <p class="modal-card-title">Compare results</p>
+      <button (click)="close()" class="delete" aria-label="close"></button>
+    </header>
+    <section class="modal-card-body">
+      <p>Task pickers come here.</p>
+    </section>
+    <footer class="modal-card-foot">
+      <button (click)="close()" class="button is-rounded">Close</button>
+    </footer>
+  </div>
+</div>

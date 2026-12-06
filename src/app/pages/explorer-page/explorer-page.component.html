@@ -14,6 +14,8 @@
       >
     </app-launch-analysis>
 
+    <app-compare-dialogs [(show)]="showCompareDialog"></app-compare-dialogs>
+
     <app-add-expressed-proteins
       [(show)]="showThresholdDialog"
       [selectedTissue]="networkHandler.activeNetwork.currentViewSelectedTissue"
@@ -270,6 +272,17 @@
               </div>
             </div>
           }
+          <div class="field">
+            <div class="control"
+              [tooltipStyleClass]="'drgstn drgstn-tooltip drgstn-tooltip-top'" tooltipPosition="top">
+              <button (click)="showCompareDialog = true"
+                class="button is-primary is-fullwidth is-rounded has-tooltip"
+                >
+                <app-fa-solid-icon icon="dna" classString="first-item-in-button"></app-fa-solid-icon>
+                <span>Compare results</span>
+              </button>
+            </div>
+          </div>
           @if (!drugstoneConfig.config.showAdvAnalysisContent || drugstoneConfig.config.showAdvAnalysisContent.includes('clustering')) {
             <div class="field"
               >
