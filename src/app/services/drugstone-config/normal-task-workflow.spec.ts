@@ -66,6 +66,39 @@ describe('Normal plugin tasks without URL parameters', () => {
     expect(config.config).toEqual(global);
   });
 
+  it('starts ROBUST-bias-aware with the selected seeds, current network, and tree count', async () => {
+    const config = new DrugstoneConfigService();
+    const node = {id: 'A1BG', _group: 'default', group: 'default'};
+    const network = {nodes: [node], edges: []};
+    let saved: any;
+    const analysis = {
+      getSelection: () => [{id: node.id, data: node}], resetSelection: () => {},
+      startAnalysis: jasmine.createSpy('startAnalysis').and.callFake(async (algorithm, target, parameters) => {
+        saved = copy({algorithm, target, parameters});
+        return 'robust-task';
+      })
+    };
+    const dialog = new LaunchAnalysisComponent(analysis as any, config,
+      {activeNetwork: {inputNetwork: network, getResetInputNetwork: () => copy(network)}} as any,
+      {logMessage: () => {}} as any, {} as any);
+    dialog.target = 'drug-target';
+    dialog.algorithm = 'robust-bias-aware';
+    dialog.robustBiasAwareNumTrees = 10;
+
+    await dialog.startTask();
+
+    expect(config.config.algorithms['drug-target']).toContain('robust-bias-aware');
+    expect(saved).toEqual({
+      algorithm: 'robust-bias-aware',
+      target: 'drug-target',
+      parameters: jasmine.objectContaining({
+        seeds: ['A1BG'],
+        input_network: {nodes: [node], edges: []},
+        num_trees: 10,
+      }),
+    });
+  });
+
   it('retains task context and custom settings when changing the identifier in the result menu', async () => {
     const config = new DrugstoneConfigService();
     const saved = await startTask(config);

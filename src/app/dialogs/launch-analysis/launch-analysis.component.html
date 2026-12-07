@@ -1104,6 +1104,43 @@
               }
             </div>
           }
+          @if (algorithm === 'robust-bias-aware') {
+            <div>
+              <div class="box">
+                <article class="media">
+                  <div class="media-left">
+                    <app-fa-solid-icon icon="info"></app-fa-solid-icon>
+                  </div>
+                  <div class="media-content">
+                    <div class="content">
+                      <h6 class="is-6">About ROBUST-bias-aware</h6>
+                      <p>ROBUST-bias-aware</p>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="field">
+                <label class="label" for="robust-bias-aware-numtrees">Number of trees to return</label>
+                <div class="control">
+                  <div class="select">
+                    <select
+                      id="robust-bias-aware-numtrees"
+                      [(ngModel)]="robustBiasAwareNumTrees"
+                    >
+                      <option [ngValue]="1">1</option>
+                      <option [ngValue]="2">2</option>
+                      <option [ngValue]="3">3</option>
+                      <option [ngValue]="5">5</option>
+                      <option [ngValue]="10">10</option>
+                      <option [ngValue]="15">15</option>
+                      <option [ngValue]="20">20</option>
+                      <option [ngValue]="25">25</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
         </div>
       </div>
     </section>

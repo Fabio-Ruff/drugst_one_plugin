@@ -4,7 +4,7 @@ import {
   DEGREE_CENTRALITY,
   FIRSTNEIGHBOR,
   KEYPATHWAYMINER, LEIDENCLUSTERING, LOUVAINCLUSTERING, MAX_TASKS,
-  MULTISTEINER, NETWORK_PROXIMITY,
+  MULTISTEINER, NETWORK_PROXIMITY, ROBUST_BIAS_AWARE,
   PATHWAYENRICHMENT,
   TRUSTRANK, algorithmNames
 } from '../../services/analysis/analysis.service';
@@ -111,6 +111,9 @@ export class LaunchAnalysisComponent implements OnInit, OnChanges {
   public multisteinerHubPenalty = 0.0;
   public multisteinerCustomEdges: boolean;
 
+  // ROBUST-bias-aware parameters
+  public robustBiasAwareNumTrees = 5;
+
   public maxTasks = MAX_TASKS;
 
   ngOnInit(): void {
@@ -126,7 +129,7 @@ export class LaunchAnalysisComponent implements OnInit, OnChanges {
 
   ngOnChanges(changes: SimpleChanges<LaunchAnalysisComponent>): void {
     if (this.target === 'drug-target') {
-      this.algorithms = [MULTISTEINER, KEYPATHWAYMINER, TRUSTRANK, CLOSENESS_CENTRALITY, HARMONIC_CENTRALITY, DEGREE_CENTRALITY, BETWEENNESS_CENTRALITY, FIRSTNEIGHBOR];
+      this.algorithms = [MULTISTEINER, ROBUST_BIAS_AWARE, KEYPATHWAYMINER, TRUSTRANK, CLOSENESS_CENTRALITY, HARMONIC_CENTRALITY, DEGREE_CENTRALITY, BETWEENNESS_CENTRALITY, FIRSTNEIGHBOR];
     } else if (this.target === 'drug') {
       this.algorithms = [TRUSTRANK, CLOSENESS_CENTRALITY, HARMONIC_CENTRALITY, DEGREE_CENTRALITY, NETWORK_PROXIMITY];
     } else if (this.target === 'gene') {
@@ -277,6 +280,8 @@ export class LaunchAnalysisComponent implements OnInit, OnChanges {
       }
       parameters.hub_penalty = this.multisteinerHubPenalty;
       parameters.custom_edges = this.multisteinerCustomEdges;
+    } else if (this.algorithm === 'robust-bias-aware') {
+      parameters.num_trees = this.robustBiasAwareNumTrees;
     } else if (this.algorithm === 'pathway-enrichment') {
       parameters.alpha = this.alpha;
       parameters.kegg = this.pathways.find(pathway => pathway.label === 'KEGG').selected;
