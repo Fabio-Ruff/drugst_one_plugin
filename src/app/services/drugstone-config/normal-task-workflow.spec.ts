@@ -66,7 +66,7 @@ describe('Normal plugin tasks without URL parameters', () => {
     expect(config.config).toEqual(global);
   });
 
-  it('starts ROBUST-bias-aware with the selected seeds, current network, and tree count', async () => {
+  it('starts ROBUST-bias-aware with the selected seeds, current network, and all parameters', async () => {
     const config = new DrugstoneConfigService();
     const node = {id: 'A1BG', _group: 'default', group: 'default'};
     const network = {nodes: [node], edges: []};
@@ -83,7 +83,17 @@ describe('Normal plugin tasks without URL parameters', () => {
       {logMessage: () => {}} as any, {} as any);
     dialog.target = 'drug-target';
     dialog.algorithm = 'robust-bias-aware';
+    expect(dialog.areRobustBiasAwareParametersValid()).toBeTrue();
+    dialog.robustBiasAwareAlpha = 0.5;
+    dialog.robustBiasAwareBeta = 0.8;
     dialog.robustBiasAwareNumTrees = 10;
+    dialog.robustBiasAwareTau = 0.2;
+    dialog.robustBiasAwareStudyBiasScores = 'STUDY_ATTENTION';
+    dialog.robustBiasAwareGamma = 0.7;
+    expect(dialog.areRobustBiasAwareParametersValid()).toBeTrue();
+    dialog.robustBiasAwareTau = 0;
+    expect(dialog.areRobustBiasAwareParametersValid()).toBeFalse();
+    dialog.robustBiasAwareTau = 0.2;
 
     await dialog.startTask();
 
@@ -94,9 +104,15 @@ describe('Normal plugin tasks without URL parameters', () => {
       parameters: jasmine.objectContaining({
         seeds: ['A1BG'],
         input_network: {nodes: [node], edges: []},
+        alpha: 0.5,
+        beta: 0.8,
         num_trees: 10,
+        tau: 0.2,
+        study_bias_scores: 'STUDY_ATTENTION',
+        gamma: 0.7,
       }),
     });
+
   });
 
   it('retains task context and custom settings when changing the identifier in the result menu', async () => {

@@ -112,7 +112,12 @@ export class LaunchAnalysisComponent implements OnInit, OnChanges {
   public multisteinerCustomEdges: boolean;
 
   // ROBUST-bias-aware parameters
-  public robustBiasAwareNumTrees = 5;
+  public robustBiasAwareAlpha = 0.25;
+  public robustBiasAwareBeta = 0.90;
+  public robustBiasAwareNumTrees = 30;
+  public robustBiasAwareTau = 0.1;
+  public robustBiasAwareStudyBiasScores: 'NONE' | 'BAIT_USAGE' | 'STUDY_ATTENTION' = 'BAIT_USAGE';
+  public robustBiasAwareGamma = 1.0;
 
   public maxTasks = MAX_TASKS;
 
@@ -163,6 +168,15 @@ export class LaunchAnalysisComponent implements OnInit, OnChanges {
   public moreThanOneSelected(): boolean {
     if (!this.pathways) return false;
     return this.pathways.filter(o => o.selected).length > 1;
+  }
+
+  public areRobustBiasAwareParametersValid(): boolean {
+    const isUnitInterval = (value: number) => Number.isFinite(value) && value >= 0 && value <= 1;
+    return isUnitInterval(this.robustBiasAwareAlpha)
+      && isUnitInterval(this.robustBiasAwareBeta)
+      && Number.isInteger(this.robustBiasAwareNumTrees) && this.robustBiasAwareNumTrees > 0
+      && Number.isFinite(this.robustBiasAwareTau) && this.robustBiasAwareTau > 0 && this.robustBiasAwareTau <= 1
+      && isUnitInterval(this.robustBiasAwareGamma);
   }
 
 
@@ -281,7 +295,12 @@ export class LaunchAnalysisComponent implements OnInit, OnChanges {
       parameters.hub_penalty = this.multisteinerHubPenalty;
       parameters.custom_edges = this.multisteinerCustomEdges;
     } else if (this.algorithm === 'robust-bias-aware') {
+      parameters.alpha = this.robustBiasAwareAlpha;
+      parameters.beta = this.robustBiasAwareBeta;
       parameters.num_trees = this.robustBiasAwareNumTrees;
+      parameters.tau = this.robustBiasAwareTau;
+      parameters.study_bias_scores = this.robustBiasAwareStudyBiasScores;
+      parameters.gamma = this.robustBiasAwareGamma;
     } else if (this.algorithm === 'pathway-enrichment') {
       parameters.alpha = this.alpha;
       parameters.kegg = this.pathways.find(pathway => pathway.label === 'KEGG').selected;
