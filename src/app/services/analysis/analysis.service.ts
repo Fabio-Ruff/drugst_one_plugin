@@ -647,8 +647,16 @@ export class AnalysisService {
     });
   }
 
-  public canLaunchTask(): boolean {
-    return this.canLaunchNewTask;
+  public canLaunchTask(algorithm?: AlgorithmType | QuickAlgorithmType, algorithmParametersValid = true): boolean {
+    if (!this.canLaunchNewTask) {
+      return false;
+    }
+
+    if (algorithm === 'robust-bias-aware') {
+      return algorithmParametersValid;
+    } else {
+      return true;
+    }
   }
 
   startWatching() {

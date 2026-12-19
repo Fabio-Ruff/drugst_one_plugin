@@ -1222,7 +1222,7 @@
         pTooltip="Run the analysis."
         [tooltipStyleClass]="'drgstn drgstn-tooltip drgstn-tooltip-top'"
         tooltipPosition="top"
-        [disabled]="!analysis.canLaunchTask() || !isAnySelected() || (algorithm === 'robust-bias-aware' && !areRobustBiasAwareParametersValid())"
+        [disabled]="!analysis.canLaunchTask(algorithm, areRobustBiasAwareParametersValid()) || !isAnySelected()"
       >
         <app-fa-solid-icon icon="rocket"></app-fa-solid-icon>
         <span> Launch </span>
