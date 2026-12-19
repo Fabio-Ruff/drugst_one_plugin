@@ -117,6 +117,9 @@ describe('Normal plugin tasks without URL parameters', () => {
       }),
     });
 
+    dialog.robustBiasAwareStudyBiasScores = 'None';
+    await dialog.startTask();
+    expect(saved.parameters.study_bias_scores).toBe('None');
   });
 
   it('retains task context and custom settings when changing the identifier in the result menu', async () => {

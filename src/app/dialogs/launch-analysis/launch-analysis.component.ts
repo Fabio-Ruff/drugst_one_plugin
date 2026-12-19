@@ -116,7 +116,7 @@ export class LaunchAnalysisComponent implements OnInit, OnChanges {
   public robustBiasAwareBeta = 0.90;
   public robustBiasAwareNumTrees = 30;
   public robustBiasAwareTau = 0.1;
-  public robustBiasAwareStudyBiasScores: 'NONE' | 'BAIT_USAGE' | 'STUDY_ATTENTION' = 'BAIT_USAGE';
+  public robustBiasAwareStudyBiasScores: 'None' | 'BAIT_USAGE' | 'STUDY_ATTENTION' = 'BAIT_USAGE';
   public robustBiasAwareGamma = 1.0;
   public robustBiasAwareCustomEdges: boolean;
 
