@@ -239,6 +239,12 @@
                         <td>{{ task.info.parameters.k }}</td>
                       </tr>
                     }
+                    @if (result?.parameters && task.info.algorithm === 'robust-bias-aware') {
+                      <tr>
+                        <td>Seed</td>
+                        <td>{{result?.parameters?.seed ?? 'Auto-generated'}}</td>
+                      </tr>
+                    }
                     @if (task.info.parameters.numTrees !== undefined) {
                       <tr>
                         <td>Number of trees</td>

@@ -174,7 +174,9 @@ export class LaunchAnalysisComponent implements OnInit, OnChanges {
 
   public areRobustBiasAwareParametersValid(): boolean {
     const isUnitInterval = (value: number) => Number.isFinite(value) && value >= 0 && value <= 1;
-    return isUnitInterval(this.robustBiasAwareAlpha)
+    const isSeedValid = this.seed === null || (Number.isInteger(this.seed) && this.seed >= 0 && this.seed <= 4294967295);
+    return isSeedValid
+      && isUnitInterval(this.robustBiasAwareAlpha)
       && isUnitInterval(this.robustBiasAwareBeta)
       && Number.isInteger(this.robustBiasAwareNumTrees) && this.robustBiasAwareNumTrees > 0
       && Number.isFinite(this.robustBiasAwareTau) && this.robustBiasAwareTau > 0 && this.robustBiasAwareTau <= 1
@@ -297,6 +299,9 @@ export class LaunchAnalysisComponent implements OnInit, OnChanges {
       parameters.hub_penalty = this.multisteinerHubPenalty;
       parameters.custom_edges = this.multisteinerCustomEdges;
     } else if (this.algorithm === 'robust-bias-aware') {
+      if (this.seed !== null) {
+        parameters.seed = this.seed;
+      }
       parameters.alpha = this.robustBiasAwareAlpha;
       parameters.beta = this.robustBiasAwareBeta;
       parameters.num_trees = this.robustBiasAwareNumTrees;
@@ -345,8 +350,13 @@ export class LaunchAnalysisComponent implements OnInit, OnChanges {
     this.taskEvent.emit(object);
   }
 
-  onSeedChange(value: string): void {
-    this.seed = value === '' ? null : parseInt(value, 10);
+  onSeedChange(value: string | number | null): void {
+    if (value === '' || value === null || value === undefined) {
+      this.seed = null;
+      return;
+    }
+    const parsed = Number(value);
+    this.seed = Number.isNaN(parsed) ? null : parsed;
   }
 
   onMaxNodesChange(value: number): void {

@@ -86,6 +86,15 @@ describe('Normal plugin tasks without URL parameters', () => {
     dialog.algorithm = 'robust-bias-aware';
     expect(dialog.robustBiasAwareCustomEdges).toBe(config.config.customEdges.default);
     expect(dialog.areRobustBiasAwareParametersValid()).toBeTrue();
+    dialog.onSeedChange('-1');
+    expect(dialog.areRobustBiasAwareParametersValid()).toBeFalse();
+    dialog.onSeedChange('1.5');
+    expect(dialog.areRobustBiasAwareParametersValid()).toBeFalse();
+    dialog.onSeedChange('4294967296');
+    expect(dialog.areRobustBiasAwareParametersValid()).toBeFalse();
+    dialog.onSeedChange(null);
+    expect(dialog.seed).toBeNull();
+    expect(dialog.areRobustBiasAwareParametersValid()).toBeTrue();
     dialog.robustBiasAwareAlpha = 0.5;
     dialog.robustBiasAwareBeta = 0.8;
     dialog.robustBiasAwareNumTrees = 10;
@@ -101,6 +110,7 @@ describe('Normal plugin tasks without URL parameters', () => {
     await dialog.startTask();
 
     expect(config.config.algorithms['drug-target']).toContain('robust-bias-aware');
+    expect(saved.parameters.seed).toBeUndefined();
     expect(saved).toEqual({
       algorithm: 'robust-bias-aware',
       target: 'drug-target',
@@ -117,8 +127,10 @@ describe('Normal plugin tasks without URL parameters', () => {
       }),
     });
 
+    dialog.onSeedChange('42');
     dialog.robustBiasAwareStudyBiasScores = 'None';
     await dialog.startTask();
+    expect(saved.parameters.seed).toBe(42);
     expect(saved.parameters.study_bias_scores).toBe('None');
   });
 
