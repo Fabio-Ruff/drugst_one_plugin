@@ -573,9 +573,6 @@ export class AnalysisPanelComponent implements OnInit, OnChanges, AfterViewInit 
         'Empirical z-score of mean minimum distance between the drug’s targets and the seeds. ' +
         'The lower the score, the more relevant the drug.';
     } else if (this.task.info.algorithm === 'robust-bias-aware') {
-      this.tableDrugScoreTooltip =
-        'ROBUST significance: fraction of computed prize-collecting Steiner trees in which the protein occurs. ' +
-        'The higher the score, the more robustly the protein is supported by the disease module.';
       this.tableProteinScoreTooltip =
         'ROBUST significance: fraction of computed prize-collecting Steiner trees in which the protein occurs. ' +
         'The higher the score, the more robustly the protein is supported by the disease module.';
