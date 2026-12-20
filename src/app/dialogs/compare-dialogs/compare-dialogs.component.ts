@@ -1,8 +1,19 @@
 import {Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ChangeDetectionStrategy} from '@angular/core';
-import {AnalysisService, algorithmNames} from '../../services/analysis/analysis.service';
+import {
+  AnalysisService, BETWEENNESS_CENTRALITY, CLOSENESS_CENTRALITY, HARMONIC_CENTRALITY,
+  DEGREE_CENTRALITY,
+  FIRSTNEIGHBOR,
+  KEYPATHWAYMINER, LEIDENCLUSTERING, LOUVAINCLUSTERING, MAX_TASKS,
+  MULTISTEINER, NETWORK_PROXIMITY,
+  PATHWAYENRICHMENT,
+  TRUSTRANK, algorithmNames
+} from '../../services/analysis/analysis.service';
 import {Task} from '../../interfaces';
 import {LoggerService} from 'src/app/services/logger/logger.service';
 import {NetexControllerService} from 'src/app/services/netex-controller/netex-controller.service';
+import {DrugstoneConfigService} from 'src/app/services/drugstone-config/drugstone-config.service';
+import {Algorithm, AlgorithmType, QuickAlgorithmType, Wrapper} from 'src/app/interfaces';
+
 @Component({
   selector: 'app-compare-dialogs',
   standalone: false,
@@ -12,13 +23,15 @@ import {NetexControllerService} from 'src/app/services/netex-controller/netex-co
 })
 export class CompareDialogsComponent {
   // public means html may also use it private means only this ts file
-  constructor(public analysis: AnalysisService, public logger: LoggerService, private netex: NetexControllerService) {
+  constructor(public analysis: AnalysisService, public drugstoneConfig: DrugstoneConfigService, public logger: LoggerService, private netex: NetexControllerService) {
     }
 
 @Input() 
 public show = false; //open/closed switch
 @Output() 
 public showChange = new EventEmitter<boolean>(); //a messenger for reporting back to the page
+@Input()
+  public target: 'drug' | 'drug-target' | 'gene' | 'clustering';
 @Output()
   public taskEvent = new EventEmitter<object>(); // to deliver finished task tokens
 
@@ -140,7 +153,7 @@ public paramRows(){
     paramsB = {};
   }
   let differentTNames = false;
-    if (this.targetNames[this.paramsA.target] !== this.targetNames[this.paramsB.target]) {
+    if (this.targetNames[paramsA.target] !== this.targetNames[paramsB.target]) {
       differentTNames = true;
     }
   let differentANames = false;
@@ -148,7 +161,7 @@ public paramRows(){
       differentANames = true;
     }
   let seedNum = false;
-    if (this.paramsA.seeds.length !== this.paramsB.seeds.length) {
+    if (paramsA.seeds?.length !== paramsB.seeds?.length) {
       seedNum = true;
     }
 
@@ -194,10 +207,30 @@ public paramRows(){
 }
 
 public async startCompare() {
-    // this.logger.logMessage(`Starting comparison of tasks ${this.tokenA} and ${this.tokenB}.`);
-    console.log('Compare', this.tokenA, this.tokenB, this.paramsA, this.paramsB); 
-    // later: const token = await this.analysis.startAnalysis('compare', 'drug-target', parameters);
-    //        this.taskEvent.emit({taskId: token, algorithm: 'compare', target: 'drug-target', params: parameters});
+  if (!this.tokenA || !this.tokenB) { 
+    return; 
   }
+  const taskA = this.candidates.find(t => t.token === this.tokenA);
+  const target = taskA.info.target;
+  const parameters: any = {
+    token_a: this.tokenA,
+    token_b: this.tokenB,
+    seeds: [],
+    config: this.drugstoneConfig.currentConfig(),
+    ppi_dataset: this.drugstoneConfig.config.interactionProteinProtein,
+    pdi_dataset: this.drugstoneConfig.config.interactionDrugProtein,
+    licenced: this.drugstoneConfig.config.licensedDatasets,
+  };
+
+
+ 
+  const token = await this.analysis.startAnalysis('compare',target, parameters);
+
+
+  const object = {taskId: token, algorithm: 'compare', target: target, params: parameters};
+  this.taskEvent.emit(object);
+  this.close();
+}
 
 }
+

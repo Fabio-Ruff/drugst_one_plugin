@@ -81,9 +81,8 @@
       </table>
     }
     </section>
-    <footer class="modal-card-foot">
-    <button (click)="startCompare()" class="button is-success is-rounded"
-            [disabled]="!tokenA || !tokenB || tokenA === tokenB">
+   <footer class="modal-card-foot">
+    <button class="button is-primary is-rounded" (click)="startCompare()">
       <app-fa-solid-icon icon="rocket"></app-fa-solid-icon>
       <span> Compare </span>
     </button>
