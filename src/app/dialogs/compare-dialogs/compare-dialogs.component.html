@@ -1,9 +1,5 @@
-<p>Hello World, its Marina del Rey!</p>
-<p>Count: {{ count }}</p>
+<!-- <img src="https://static.toiimg.com/thumb/resizemode-4,width-1280,height-720,msid-132401247/132401247.jpg" alt="Example image"> -->
 
-<button (click)="increment()">
-  Increment
-</button>
 <div class="modal" [class.is-active]="show"> 
     <!-- hidden unless show is true (default is not check .ts) -->
   <div class="modal-background"></div>
@@ -15,10 +11,83 @@
       <button (click)="close()" class="delete" aria-label="close"></button>
     </header>
     <section class="modal-card-body">
-      <p>Task pickers come here.</p>
+    <div class="columns">
+      <div class="column">
+        <div class="field">
+          <label class="label" for="compare-task-a">Task A</label>
+          <div class="control">
+            <div class="select is-fullwidth">
+              <select id="compare-task-a" [(ngModel)]="tokenA" (ngModelChange)="onSelectA()">
+                @for (t of candidates; track t.token) {
+                  <option [ngValue]="t.token">{{ t.info.algorithm }} ({{ t.info.createdAt | date:'short' }})</option>
+                }
+              </select>
+            </div>
+          </div>
+        </div>
+       <!--@if (paramsA) {
+          <p class="is-size-7"><b>Task:</b> {{ targetNames[paramsA.target] ?? paramsA.target }}</p>
+          <p class="is-size-7"><b>Algorithm:</b> {{ tokenAAlgorithmName }}</p>
+          <p class="is-size-7"><b>Seeds:</b> {{ paramsA.seeds?.length }}</p>
+           @for (p of visibleParams(paramsA); track p.key) {
+            <p class="is-size-7"><b>{{ p.key }}:</b> {{ p.value }}</p>
+          } -->
+        
+      </div>
+
+      <div class="column">
+        <div class="field">
+          <label class="label" for="compare-task-b">Task B</label>
+          <div class="control">
+            <div class="select is-fullwidth">
+              <select id="compare-task-b" [(ngModel)]="tokenB" (ngModelChange)="onSelectB()">
+                @for (t of candidates; track t.token) {
+                  <option [ngValue]="t.token">{{ t.info.algorithm }} ({{ t.info.createdAt | date:'short' }})</option>
+                }
+              </select>
+            </div>
+          </div>
+        </div>
+        <!-- @if (paramsB) {
+          <p class="is-size-7"><b>Task:</b> {{ targetNames[paramsB.target] ?? paramsB.target }}</p>
+          <p class="is-size-7"><b>Algorithm:</b> {{ tokenBAlgorithmName }}</p>
+          <p class="is-size-7"><b>Seeds:</b> {{ paramsB.seeds?.length }}</p>
+          @for (p of visibleParams(paramsB); track p.key) {
+            <p class="is-size-7"><b>{{ p.key }}:</b> {{ p.value }}</p>
+          } -->
+        
+
+      </div>
+    
+    </div>
+    @if (paramsA || paramsB) {
+      <table class="table is-fullwidth is-narrow is-size-7">
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Task A</th>
+            <th>Task B</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of paramRows(); track row.key) {
+            <tr>
+              <td><b>{{ row.key }}</b></td>
+              <td><span [class.has-text-danger]="row.different">{{ row.a }}</span></td>
+              <td><span [class.has-text-danger]="row.different">{{ row.b }}</span></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
     </section>
     <footer class="modal-card-foot">
-      <button (click)="close()" class="button is-rounded">Close</button>
-    </footer>
+    <button (click)="startCompare()" class="button is-success is-rounded"
+            [disabled]="!tokenA || !tokenB || tokenA === tokenB">
+      <app-fa-solid-icon icon="rocket"></app-fa-solid-icon>
+      <span> Compare </span>
+    </button>
+    <button (click)="close()" class="button is-rounded">Close</button>
+  </footer>
   </div>
 </div>

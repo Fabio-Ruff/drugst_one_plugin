@@ -194,6 +194,10 @@ export class ExplorerPageComponent implements OnInit, AfterViewInit, OnDestroy {
   public analysisDialogTarget: 'drug' | 'drug-target' | 'gene' | 'clustering';
   public showCompareDialog = false; //added by mayra for comparison dialog
 
+  public get finishedTaskCount(): number {
+  return this.analysis.tasks.filter(t => t.info.done).length;
+}
+
   selectedProperty: string = '';
   pruningType = '';
   minPruningValue?: number;
